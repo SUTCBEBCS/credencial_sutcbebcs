@@ -40,11 +40,6 @@
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
     header h1 {
@@ -100,7 +95,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.3fr;
       gap: 14px;
     }
 
@@ -112,10 +107,14 @@
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       margin-bottom: 6px;
       color: var(--texto);
+    }
+
+    .req {
+      color: var(--vino);
     }
 
     select, input[type="text"] {
@@ -126,73 +125,24 @@
       font-size: 0.95rem;
       font-family: inherit;
       background: var(--blanco);
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     select:focus, input[type="text"]:focus {
       outline: none;
       border-color: var(--vino);
+      box-shadow: 0 0 0 3px rgba(158, 51, 35, 0.12);
     }
 
-    .lista-resultados {
-      margin-top: 8px;
-      max-height: 220px;
-      overflow-y: auto;
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      background: #fafbfc;
-    }
-
-    .item-trabajador {
-      padding: 10px 12px;
-      border-bottom: 1px solid #eceff3;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.12s;
-    }
-
-    .item-trabajador:last-child {
-      border-bottom: none;
-    }
-
-    .item-trabajador:hover {
-      background: #f0f2f5;
-    }
-
-    .item-trabajador.activo {
-      background: #fdf2f0;
-      border-left: 4px solid var(--vino);
-    }
-
-    .item-nombre {
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .item-meta {
-      font-size: 0.78rem;
+    .hint-campos {
+      margin-top: 10px;
+      font-size: 0.83rem;
       color: var(--texto-suave);
     }
 
-    .tag-estado {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .tag-con-foto {
-      background: #e6f4ea;
-      color: #1e7e34;
-    }
-
-    .tag-sin-foto {
-      background: #f1f3f5;
-      color: #5f6368;
+    .hint-campos.listo {
+      color: var(--verde);
+      font-weight: 600;
     }
 
     /* Botones */
@@ -312,7 +262,7 @@
     .cropper-wrapper {
       position: relative;
       width: 280px;
-      height: 350px; /* Proporción exacta 4:5 */
+      height: 350px;
       background: #111;
       border-radius: 14px;
       overflow: hidden;
@@ -377,7 +327,6 @@
       user-select: none;
     }
 
-    /* Fondo SVG vectorizado idéntico al diseño adjunto (se oculta si se usa plantilla PNG propia) */
     .credencial-bg-svg {
       position: absolute;
       inset: 0;
@@ -396,7 +345,6 @@
       display: none;
     }
 
-    /* Marco de fotografía en la credencial */
     .cred-foto-marco {
       position: absolute;
       left: 72px;
@@ -429,7 +377,6 @@
       color: #fff;
     }
 
-    /* Datos textuales de la credencial */
     .cred-datos {
       position: absolute;
       left: 292px;
@@ -446,6 +393,7 @@
       letter-spacing: 0.3px;
       line-height: 1.18;
       margin-bottom: 14px;
+      word-break: break-word;
     }
 
     .cred-puesto {
@@ -465,7 +413,6 @@
       font-weight: 800;
     }
 
-    /* Código QR en credencial */
     .cred-qr {
       position: absolute;
       right: 88px;
@@ -485,23 +432,16 @@
       display: block;
     }
 
-    /* Alertas y estado */
     .alerta {
       padding: 12px 14px;
       border-radius: 8px;
       font-size: 0.9rem;
-      margin-top: 12px;
+      margin-top: 14px;
       display: none;
     }
 
     .alerta.visible {
       display: block;
-    }
-
-    .alerta-info {
-      background: #eef5fc;
-      color: #184e82;
-      border: 1px solid #c5ddf5;
     }
 
     .alerta-exito {
@@ -525,46 +465,62 @@
 
   <header>
     <div class="header-inner">
-      <div>
-        <h1>Captura de Fotografía para Credencial</h1>
-        <p>Sindicato Único de Trabajadores del Colegio de Bachilleres del Estado de B.C.S.</p>
-      </div>
-      <div id="estadoCarga" style="font-size: 0.82rem; color: var(--vino); font-weight: 600;">
-        Cargando padrón...
-      </div>
+      <h1>Registro Fotográfico para Credencial</h1>
+      <p>Sindicato Único de Trabajadores del Colegio de Bachilleres del Estado de B.C.S.</p>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- PASO 1: SELECCIÓN DE PLANTEL Y TRABAJADOR -->
+    <!-- PASO 1: DATOS OBLIGATORIOS DEL TRABAJADOR -->
     <section class="card">
       <div class="step-title">
         <span class="step-badge">1</span>
-        <span>Selecciona tu Centro de Trabajo y Nombre</span>
+        <span>Ingresa tu Centro de Trabajo y Nombre Completo</span>
       </div>
 
-      <div class="form-grid">
-        <div>
-          <label for="selectPlantel">Centro de Trabajo (13 planteles / áreas)</label>
-          <select id="selectPlantel" disabled>
-            <option value="">Cargando centros de trabajo...</option>
-          </select>
+      <form id="formDatos" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="selectPlantel">Centro de Trabajo <span class="req">*</span></label>
+            <select id="selectPlantel" required>
+              <option value="">-- Selecciona tu centro de trabajo --</option>
+              <option value="Dirección General">Dirección General</option>
+              <option value="Sistema de Enseñanza Abierta 01">Sistema de Enseñanza Abierta 01</option>
+              <option value="Plantel 01">Plantel 01</option>
+              <option value="Plantel 02">Plantel 02</option>
+              <option value="Plantel 03">Plantel 03</option>
+              <option value="Plantel 04">Plantel 04</option>
+              <option value="Plantel 05">Plantel 05</option>
+              <option value="Plantel 06">Plantel 06</option>
+              <option value="Plantel 07">Plantel 07</option>
+              <option value="Plantel 08">Plantel 08</option>
+              <option value="Plantel 09">Plantel 09</option>
+              <option value="Plantel 10">Plantel 10</option>
+              <option value="Plantel 11">Plantel 11</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inputNombre">Nombre completo <span class="req">*</span></label>
+            <input
+              type="text"
+              id="inputNombre"
+              required
+              placeholder="Ej. Javier Yazahel Bustos Mercado"
+              autocomplete="name"
+            />
+          </div>
         </div>
+      </form>
 
-        <div>
-          <label for="inputBuscar">Buscar por nombre, apellido o folio</label>
-          <input type="text" id="inputBuscar" placeholder="Ej. Javier Bustos o 202608001..." disabled />
-        </div>
-      </div>
-
-      <div id="listaTrabajadores" class="lista-resultados hidden"></div>
-
-      <div id="infoSeleccionado" class="alerta alerta-info"></div>
+      <p id="hintCampos" class="hint-campos">
+        * Ambos campos son obligatorios para habilitar la captura de fotografía.
+      </p>
     </section>
 
     <!-- PASO 2: CAPTURA O ADJUNTAR FOTOGRAFÍA -->
-    <section class="card" id="seccionCaptura">
+    <section class="card">
       <div class="step-title">
         <span class="step-badge">2</span>
         <span>Toma o Adjunta tu Fotografía</span>
@@ -639,10 +595,10 @@
         <div class="credencial-scaler" id="credencialScaler">
           <div class="credencial-card" id="credencialCard">
 
-            <!-- Plantilla PNG externa opcional (si se configura PLANTILLA_URL) -->
+            <!-- Plantilla PNG externa opcional -->
             <img id="imgPlantillaBg" class="credencial-bg-img" alt="Plantilla credencial" />
 
-          </div>
+            </div>
         </div>
       </div>
 
@@ -664,20 +620,16 @@
     // =========================================================================
     // CONFIGURACIÓN: Pega aquí la URL de tu Google Apps Script publicado
     // =========================================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvJI3t3sFIbOxwULyZo6GhVFLeMx6K04xbXuWYW9EN845-_VzA9Z2T2oSgaV6-NLf-/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRebQY5H7FByK12ftzfOGkhBarlZLNUSbDwAv1u8KJA-hZwA0ui_izkIFnqaP6j-NR/exec";
 
     // Opcional: si subes una imagen PNG limpia de fondo al repositorio (ej. "plantilla.png"),
     // colócala aquí para usarla en lugar del fondo vectorial integrado.
-    const PLANTILLA_URL = href="plantilla.png";
+    const PLANTILLA_URL = "plantilla.png";
 
-    // Estado global
-    let plantelesData = [];
-    let trabajadorActual = null;
     let imagenRecortadaBase64 = null;
     let streamActivo = null;
     let usandoCamaraFrontal = true;
 
-    // Estado del editor de recorte
     const cropState = {
       img: null,
       scale: 1,
@@ -692,10 +644,8 @@
 
     // Referencias DOM
     const elSelectPlantel = document.getElementById("selectPlantel");
-    const elInputBuscar = document.getElementById("inputBuscar");
-    const elListaTrabajadores = document.getElementById("listaTrabajadores");
-    const elInfoSeleccionado = document.getElementById("infoSeleccionado");
-    const elEstadoCarga = document.getElementById("estadoCarga");
+    const elInputNombre = document.getElementById("inputNombre");
+    const elHintCampos = document.getElementById("hintCampos");
 
     const btnAbrirCamara = document.getElementById("btnAbrirCamara");
     const btnAdjuntar = document.getElementById("btnAdjuntar");
@@ -737,11 +687,9 @@
 
       ajustarEscalaCredencial();
       window.addEventListener("resize", ajustarEscalaCredencial);
-      dibujarQR("202608001");
-      cargarDatosSheets();
+      dibujarQR("SUTCOBACH-BCS");
     });
 
-    // Escala responsiva de la credencial para pantallas móviles
     function ajustarEscalaCredencial() {
       const stage = document.getElementById("previewStage");
       const scaler = document.getElementById("credencialScaler");
@@ -756,151 +704,35 @@
       stage.style.height = `${Math.round(altoBase * escala) + 16}px`;
     }
 
-    // 1. Cargar los 13 centros de trabajo desde Google Sheets
-    async function cargarDatosSheets() {
-      if (!SCRIPT_URL || SCRIPT_URL.includes("PEGA_AQUI")) {
-        elEstadoCarga.textContent = "Falta configurar SCRIPT_URL";
-        mostrarAlerta(alertaGuardado, "Configura la constante SCRIPT_URL en el archivo index.html con la URL de tu Google Apps Script.", "error");
-        return;
-      }
+    // Validación obligatoria de Centro de Trabajo y Nombre en tiempo real
+    elSelectPlantel.addEventListener("change", validarFormularioYActualizarVista);
+    elInputNombre.addEventListener("input", validarFormularioYActualizarVista);
 
-      try {
-        const resp = await fetch(SCRIPT_URL);
-        const data = await resp.json();
-
-        if (!data.ok) throw new Error(data.error || "Respuesta inválida del servidor.");
-
-        plantelesData = data.planteles || [];
-        poblarSelectPlanteles();
-
-        elSelectPlantel.disabled = false;
-        elInputBuscar.disabled = false;
-        const totalTrabajadores = plantelesData.reduce((acc, p) => acc + p.trabajadores.length, 0);
-        elEstadoCarga.textContent = `${plantelesData.length} centros · ${totalTrabajadores} registros`;
-      } catch (err) {
-        elEstadoCarga.textContent = "Error de conexión";
-        mostrarAlerta(alertaGuardado, "No se pudo conectar con Google Sheets: " + err.message, "error");
-      }
+    function datosValidos() {
+      const centro = elSelectPlantel.value.trim();
+      const nombre = elInputNombre.value.trim();
+      return centro.length > 0 && nombre.length >= 3;
     }
 
-    function poblarSelectPlanteles() {
-      elSelectPlantel.innerHTML = `<option value="">-- Selecciona tu centro de trabajo --</option>`;
-      plantelesData.forEach((p, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `${p.sheetName} (${p.trabajadores.length})`;
-        elSelectPlantel.appendChild(opt);
-      });
-      const optTodos = document.createElement("option");
-      optTodos.value = "TODOS";
-      optTodos.textContent = "Buscar en todos los centros de trabajo";
-      elSelectPlantel.appendChild(optTodos);
-    }
+    function validarFormularioYActualizarVista() {
+      const centro = elSelectPlantel.value.trim();
+      const nombre = elInputNombre.value.trim();
 
-    elSelectPlantel.addEventListener("change", renderizarListaTrabajadores);
-    elInputBuscar.addEventListener("input", renderizarListaTrabajadores);
+      credPlantel.textContent = centro || "Selecciona tu centro";
+      credNombre.textContent = nombre ? nombre.toUpperCase() : "NOMBRE DEL TRABAJADOR";
 
-    function normalizarTexto(txt) {
-      return (txt || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-    }
+      const listo = datosValidos();
+      btnAbrirCamara.disabled = !listo;
+      btnAdjuntar.disabled = !listo;
+      btnConfirmarGuardar.disabled = !(listo && imagenRecortadaBase64);
 
-    function renderizarListaTrabajadores() {
-      const seleccion = elSelectPlantel.value;
-      const termino = normalizarTexto(elInputBuscar.value.trim());
-
-      if (seleccion === "" && termino.length < 2) {
-        elListaTrabajadores.classList.add("hidden");
-        return;
-      }
-
-      let candidatos = [];
-      if (seleccion === "TODOS" || seleccion === "") {
-        plantelesData.forEach(p => {
-          p.trabajadores.forEach(t => candidatos.push({ ...t, sheetName: p.sheetName }));
-        });
+      if (listo) {
+        elHintCampos.textContent = "✓ Datos completos. Ya puedes tomar o adjuntar tu fotografía.";
+        elHintCampos.classList.add("listo");
       } else {
-        const p = plantelesData[Number(seleccion)];
-        if (p) {
-          candidatos = p.trabajadores.map(t => ({ ...t, sheetName: p.sheetName }));
-        }
+        elHintCampos.textContent = "* Ambos campos son obligatorios para habilitar la captura de fotografía.";
+        elHintCampos.classList.remove("listo");
       }
-
-      if (termino) {
-        candidatos = candidatos.filter(t => {
-          const nombreNormal = normalizarTexto(t.nombreCompleto);
-          const apellidosPrimero = normalizarTexto(`${t.apellidoP} ${t.apellidoM} ${t.nombre}`);
-          const folioNorm = normalizarTexto(t.folio);
-          return nombreNormal.includes(termino) || apellidosPrimero.includes(termino) || folioNorm.includes(termino);
-        });
-      }
-
-      elListaTrabajadores.innerHTML = "";
-      if (candidatos.length === 0) {
-        elListaTrabajadores.innerHTML = `<div class="item-trabajador"><span class="item-meta">No se encontraron coincidencias.</span></div>`;
-        elListaTrabajadores.classList.remove("hidden");
-        return;
-      }
-
-      candidatos.slice(0, 60).forEach(t => {
-        const div = document.createElement("div");
-        div.className = "item-trabajador" + (trabajadorActual && trabajadorActual.folio === t.folio && trabajadorActual.sheetName === t.sheetName ? " activo" : "");
-
-        const tieneFoto = Boolean(t.urlFoto);
-        div.innerHTML = `
-          <div>
-            <div class="item-nombre">${t.nombreCompleto}</div>
-            <div class="item-meta">${t.centroTrabajo} · Folio: ${t.folio}</div>
-          </div>
-          <span class="tag-estado ${tieneFoto ? "tag-con-foto" : "tag-sin-foto"}">
-            ${tieneFoto ? "✓ Con foto" : "Sin foto"}
-          </span>
-        `;
-
-        div.addEventListener("click", () => seleccionarTrabajador(t));
-        elListaTrabajadores.appendChild(div);
-      });
-
-      elListaTrabajadores.classList.remove("hidden");
-    }
-
-    function seleccionarTrabajador(trabajador) {
-      trabajadorActual = trabajador;
-      imagenRecortadaBase64 = null;
-      cerrarCamara();
-      panelRecorte.classList.remove("visible");
-      alertaGuardado.classList.remove("visible");
-
-      // Actualizar vista previa de la credencial
-      credNombre.textContent = trabajador.nombreCompleto;
-      credPlantel.textContent = trabajador.centroTrabajo;
-      credFolio.textContent = trabajador.folio;
-      dibujarQR(trabajador.folio);
-
-      if (trabajador.urlFoto) {
-        mostrarFotoEnCredencial(trabajador.urlFoto);
-        mostrarAlerta(
-          elInfoSeleccionado,
-          `Seleccionado: ${trabajador.nombreCompleto} (Folio ${trabajador.folio}). Ya cuenta con fotografía registrada${trabajador.fechaActualizacion ? " el " + trabajador.fechaActualizacion : ""}; puedes reemplazarla si lo deseas.`,
-          "info"
-        );
-      } else {
-        limpiarFotoEnCredencial();
-        mostrarAlerta(
-          elInfoSeleccionado,
-          `Seleccionado: ${trabajador.nombreCompleto} (Folio ${trabajador.folio}). Aún no tiene fotografía registrada.`,
-          "info"
-        );
-      }
-
-      btnAbrirCamara.disabled = false;
-      btnAdjuntar.disabled = false;
-      btnConfirmarGuardar.disabled = true;
-      btnTomarDeNuevo.classList.add("hidden");
-
-      renderizarListaTrabajadores();
     }
 
     function mostrarFotoEnCredencial(src) {
@@ -909,14 +741,8 @@
       credFotoPlaceholder.classList.add("hidden");
     }
 
-    function limpiarFotoEnCredencial() {
-      credFotoImg.src = "";
-      credFotoImg.classList.add("hidden");
-      credFotoPlaceholder.classList.remove("hidden");
-    }
-
     // =========================================================================
-    // 2. MÓDULO DE CÁMARA EN VIVO
+    // CÁMARA EN VIVO
     // =========================================================================
     btnAbrirCamara.addEventListener("click", iniciarCamara);
     btnTomarDeNuevo.addEventListener("click", iniciarCamara);
@@ -929,7 +755,12 @@
     btnCerrarCamara.addEventListener("click", cerrarCamara);
 
     async function iniciarCamara() {
-      if (!trabajadorActual) return;
+      if (!datosValidos()) {
+        elSelectPlantel.reportValidity();
+        elInputNombre.reportValidity();
+        return;
+      }
+
       panelRecorte.classList.remove("visible");
       cerrarCamara();
 
@@ -948,7 +779,7 @@
         videoCamara.classList.toggle("espejo", usandoCamaraFrontal);
         panelCamara.classList.add("visible");
       } catch (err) {
-        alert("No se pudo acceder a la cámara. Verifica los permisos del navegador o usa la opción 'Adjuntar imagen'.");
+        alert("No se pudo acceder a la cámara. Verifica los permisos del navegador o usa el botón 'Adjuntar imagen'.");
       }
     }
 
@@ -983,9 +814,14 @@
     });
 
     // =========================================================================
-    // 3. ADJUNTAR IMAGEN Y EDITOR DE RECORTE INTERACTIVO (4:5)
+    // ADJUNTAR IMAGEN Y EDITOR DE RECORTE (4:5)
     // =========================================================================
     btnAdjuntar.addEventListener("click", () => {
+      if (!datosValidos()) {
+        elSelectPlantel.reportValidity();
+        elInputNombre.reportValidity();
+        return;
+      }
       cerrarCamara();
       inputFile.value = "";
       inputFile.click();
@@ -1010,7 +846,6 @@
       cropState.offsetX = 0;
       cropState.offsetY = 0;
 
-      // Ajustar escala inicial para cubrir todo el lienzo 600x750
       const escalaX = cropCanvas.width / img.width;
       const escalaY = cropCanvas.height / img.height;
       const escalaInicial = Math.max(escalaX, escalaY);
@@ -1054,7 +889,6 @@
       dibujarLienzoRecorte();
     });
 
-    // Eventos de arrastre (Mouse y Touch)
     function obtenerPosicionPuntero(e) {
       const rect = cropperBox.getBoundingClientRect();
       const factor = cropCanvas.width / rect.width;
@@ -1116,45 +950,47 @@
     });
 
     btnAplicarRecorte.addEventListener("click", () => {
-      // Exporta JPEG optimizado de 600x750 px (~120 KB)
       imagenRecortadaBase64 = cropCanvas.toDataURL("image/jpeg", 0.88);
       mostrarFotoEnCredencial(imagenRecortadaBase64);
 
       panelRecorte.classList.remove("visible");
-      btnConfirmarGuardar.disabled = false;
+      btnConfirmarGuardar.disabled = !datosValidos();
       btnTomarDeNuevo.classList.remove("hidden");
       alertaGuardado.classList.remove("visible");
     });
 
     // =========================================================================
-    // 4. GUARDAR Y VINCULAR FOTOGRAFÍA EN GOOGLE SHEETS / DRIVE
+    // GUARDAR EN GOOGLE SHEETS / DRIVE
     // =========================================================================
     btnConfirmarGuardar.addEventListener("click", async () => {
-      if (!trabajadorActual || !imagenRecortadaBase64) return;
-
-      if (trabajadorActual.urlFoto) {
-        const confirmar = confirm(
-          `${trabajadorActual.nombreCompleto} ya tiene una fotografía guardada.\n¿Confirmas que deseas reemplazarla por esta nueva imagen?`
-        );
-        if (!confirmar) return;
+      if (!datosValidos()) {
+        elSelectPlantel.reportValidity();
+        elInputNombre.reportValidity();
+        return;
       }
+      if (!imagenRecortadaBase64) return;
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("PEGA_AQUI")) {
+        mostrarAlerta(alertaGuardado, "Falta configurar la URL del Google Apps Script en SCRIPT_URL.", "error");
+        return;
+      }
+
+      const centroTrabajo = elSelectPlantel.value.trim();
+      const nombreCompleto = elInputNombre.value.trim();
 
       btnConfirmarGuardar.disabled = true;
       btnConfirmarGuardar.textContent = "⏳ Guardando fotografía...";
       alertaGuardado.classList.remove("visible");
 
       try {
-        const payload = {
-          sheetName: trabajadorActual.sheetName,
-          folio: trabajadorActual.folio,
-          imageBase64: imagenRecortadaBase64
-        };
-
-        // Se envía como text/plain para evitar bloqueos CORS preflight en Apps Script
         const resp = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            centroTrabajo,
+            nombreCompleto,
+            imageBase64: imagenRecortadaBase64
+          })
         });
 
         const resultado = await resp.json();
@@ -1162,21 +998,19 @@
           throw new Error(resultado.error || "No se pudo completar el guardado.");
         }
 
-        // Actualizar registro local en memoria
-        trabajadorActual.urlFoto = resultado.urlFoto;
-        trabajadorActual.fechaActualizacion = resultado.fechaActualizacion;
-        imagenRecortadaBase64 = null;
+        // Mostrar folio asignado o recuperado en la vista previa
+        if (resultado.folio) {
+          credFolio.textContent = resultado.folio;
+          dibujarQR(resultado.folio);
+        }
 
-        renderizarListaTrabajadores();
+        imagenRecortadaBase64 = null;
+        const accionTexto = resultado.reemplazo ? "actualizada" : "registrada";
+
         mostrarAlerta(
           alertaGuardado,
-          `¡Fotografía guardada correctamente! Vinculada a ${trabajadorActual.nombreCompleto} (${resultado.fechaActualizacion}).`,
+          `¡Fotografía ${accionTexto} con éxito! Vinculada a ${nombreCompleto.toUpperCase()} (${centroTrabajo}) · Folio: ${resultado.folio} · ${resultado.fechaActualizacion}. Si deseas reemplazarla más adelante, vuelve a ingresar con tu mismo centro y nombre.`,
           "exito"
-        );
-        mostrarAlerta(
-          elInfoSeleccionado,
-          `Seleccionado: ${trabajadorActual.nombreCompleto} (Folio ${trabajadorActual.folio}). Fotografía actualizada el ${resultado.fechaActualizacion}.`,
-          "info"
         );
       } catch (err) {
         btnConfirmarGuardar.disabled = false;
@@ -1191,7 +1025,6 @@
       elemento.className = `alerta visible alerta-${tipo}`;
     }
 
-    // Generador visual determinístico de matriz QR basado en el Folio
     function dibujarQR(texto) {
       const canvas = document.getElementById("qrCanvas");
       const ctx = canvas.getContext("2d");
