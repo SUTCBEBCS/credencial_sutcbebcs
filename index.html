@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro Fotográfico de Credenciales | SUTCOBACH BCS</title>
+  <style>
+    :root {
+      --vino: #9e3323;
+      --vino-oscuro: #7c2518;
+      --verde: #2e6f40;
+      --gris-fondo: #f4f5f7;
+      --borde: #d9dde3;
+      --texto: #1f242b;
+      --texto-suave: #5b6470;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--gris-fondo);
+      color: var(--texto);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--blanco);
+      border-bottom: 4px solid var(--vino);
+      padding: 16px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.15rem;
+      color: var(--texto);
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--vino);
+    }
+
+    .step-badge {
+      background: var(--vino);
+      color: var(--blanco);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--texto);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--blanco);
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--vino);
+    }
+
+    .lista-resultados {
+      margin-top: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: #fafbfc;
+    }
+
+    .item-trabajador {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eceff3;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.12s;
+    }
+
+    .item-trabajador:last-child {
+      border-bottom: none;
+    }
+
+    .item-trabajador:hover {
+      background: #f0f2f5;
+    }
+
+    .item-trabajador.activo {
+      background: #fdf2f0;
+      border-left: 4px solid var(--vino);
+    }
+
+    .item-nombre {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    .tag-estado {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-con-foto {
+      background: #e6f4ea;
+      color: #1e7e34;
+    }
+
+    .tag-sin-foto {
+      background: #f1f3f5;
+      color: #5f6368;
+    }
+
+    /* Botones */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--vino);
+      color: var(--blanco);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--vino-oscuro);
+    }
+
+    .btn-secondary {
+      background: #eef1f5;
+      color: var(--texto);
+      border: 1px solid var(--borde);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e6ec;
+    }
+
+    .btn-success {
+      background: var(--verde);
+      color: var(--blanco);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #245832;
+    }
+
+    /* Módulo Cámara y Recorte */
+    .captura-panel {
+      margin-top: 16px;
+      padding: 16px;
+      background: #181a1f;
+      border-radius: 10px;
+      color: var(--blanco);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .captura-panel.visible {
+      display: flex;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    video.espejo {
+      transform: scaleX(-1);
+    }
+
+    .guia-silueta {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guia-silueta svg {
+      width: 82%;
+      height: 88%;
+      opacity: 0.55;
+    }
+
+    /* Editor de Recorte */
+    .cropper-wrapper {
+      position: relative;
+      width: 280px;
+      height: 350px; /* Proporción exacta 4:5 */
+      background: #111;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .cropper-wrapper:active {
+      cursor: grabbing;
+    }
+
+    #cropCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .crop-controles {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .zoom-row input[type="range"] {
+      flex: 1;
+    }
+
+    /* Vista Previa de Credencial */
+    .preview-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+      padding: 8px 0;
+    }
+
+    .credencial-scaler {
+      position: relative;
+      transform-origin: top center;
+    }
+
+    .credencial-card {
+      width: 860px;
+      height: 540px;
+      position: relative;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      border: 1px solid #dcdcdc;
+      user-select: none;
+    }
+
+    /* Fondo SVG vectorizado idéntico al diseño adjunto (se oculta si se usa plantilla PNG propia) */
+    .credencial-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .credencial-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      display: none;
+    }
+
+    /* Marco de fotografía en la credencial */
+    .cred-foto-marco {
+      position: absolute;
+      left: 72px;
+      top: 146px;
+      width: 186px;
+      height: 232px;
+      border-radius: 26px;
+      border: 5px solid #ffffff;
+      background: #dceefb;
+      overflow: hidden;
+      z-index: 3;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .cred-foto-marco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cred-foto-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #cbe6fa 0%, #e8f5fe 65%, #9ab83b 65%, #7ea127 100%);
+      color: #fff;
+    }
+
+    /* Datos textuales de la credencial */
+    .cred-datos {
+      position: absolute;
+      left: 292px;
+      top: 148px;
+      right: 45px;
+      z-index: 3;
+    }
+
+    .cred-nombre {
+      font-size: 26px;
+      font-weight: 800;
+      color: #9e3323;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .cred-puesto {
+      font-size: 25px;
+      font-weight: 700;
+      color: #262626;
+      margin-bottom: 14px;
+    }
+
+    .cred-linea {
+      font-size: 24px;
+      color: #262626;
+      margin-bottom: 12px;
+    }
+
+    .cred-linea strong {
+      font-weight: 800;
+    }
+
+    /* Código QR en credencial */
+    .cred-qr {
+      position: absolute;
+      right: 88px;
+      bottom: 72px;
+      width: 124px;
+      height: 124px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 6px;
+      z-index: 3;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .cred-qr canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Alertas y estado */
+    .alerta {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .alerta.visible {
+      display: block;
+    }
+
+    .alerta-info {
+      background: #eef5fc;
+      color: #184e82;
+      border: 1px solid #c5ddf5;
+    }
+
+    .alerta-exito {
+      background: #e7f6ec;
+      color: #195e2f;
+      border: 1px solid #b7e4c7;
+    }
+
+    .alerta-error {
+      background: #fdecea;
+      color: #8a1f17;
+      border: 1px solid #f5c2be;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Captura de Fotografía para Credencial</h1>
+        <p>Sindicato Único de Trabajadores del Colegio de Bachilleres del Estado de B.C.S.</p>
+      </div>
+      <div id="estadoCarga" style="font-size: 0.82rem; color: var(--vino); font-weight: 600;">
+        Cargando padrón...
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PASO 1: SELECCIÓN DE PLANTEL Y TRABAJADOR -->
+    <section class="card">
+      <div class="step-title">
+        <span class="step-badge">1</span>
+        <span>Selecciona tu Centro de Trabajo y Nombre</span>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="selectPlantel">Centro de Trabajo (13 planteles / áreas)</label>
+          <select id="selectPlantel" disabled>
+            <option value="">Cargando centros de trabajo...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inputBuscar">Buscar por nombre, apellido o folio</label>
+          <input type="text" id="inputBuscar" placeholder="Ej. Javier Bustos o 202608001..." disabled />
+        </div>
+      </div>
+
+      <div id="listaTrabajadores" class="lista-resultados hidden"></div>
+
+      <div id="infoSeleccionado" class="alerta alerta-info"></div>
+    </section>
+
+    <!-- PASO 2: CAPTURA O ADJUNTAR FOTOGRAFÍA -->
+    <section class="card" id="seccionCaptura">
+      <div class="step-title">
+        <span class="step-badge">2</span>
+        <span>Toma o Adjunta tu Fotografía</span>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--texto-suave); margin-bottom: 10px;">
+        Procura estar en un lugar bien iluminado, de frente y con fondo claro.
+      </p>
+
+      <div class="btn-group">
+        <button type="button" id="btnAbrirCamara" class="btn btn-primary" disabled>
+          📷 Tomar fotografía
+        </button>
+        <button type="button" id="btnAdjuntar" class="btn btn-secondary" disabled>
+          🖼️ Adjuntar imagen
+        </button>
+        <input type="file" id="inputFile" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- Panel Cámara en Vivo -->
+      <div id="panelCamara" class="captura-panel">
+        <div class="video-wrapper">
+          <video id="videoCamara" class="espejo" autoplay playsinline></video>
+          <div class="guia-silueta">
+            <svg viewBox="0 0 200 250" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5">
+              <ellipse cx="100" cy="88" rx="44" ry="56" />
+              <path d="M 24 245 C 28 182, 62 162, 100 162 C 138 162, 172 182, 176 245" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="btn-group" style="justify-content: center;">
+          <button type="button" id="btnCapturarFoto" class="btn btn-success">📸 Capturar</button>
+          <button type="button" id="btnCambiarCamara" class="btn btn-secondary">🔄 Cambiar cámara</button>
+          <button type="button" id="btnCerrarCamara" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Panel Recorte y Encuadre -->
+      <div id="panelRecorte" class="captura-panel">
+        <p style="font-size: 0.85rem; text-align: center; color: #d5d9df;">
+          Arrastra la imagen para centrar tu rostro y ajusta el zoom
+        </p>
+
+        <div class="cropper-wrapper" id="cropperBox">
+          <canvas id="cropCanvas" width="600" height="750"></canvas>
+        </div>
+
+        <div class="crop-controles">
+          <div class="zoom-row">
+            <span>Zoom</span>
+            <input type="range" id="rangeZoom" min="0.5" max="3" step="0.02" value="1" />
+            <button type="button" id="btnRotar" class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.8rem;">↻ 90°</button>
+          </div>
+
+          <div class="btn-group" style="justify-content: center;">
+            <button type="button" id="btnAplicarRecorte" class="btn btn-success">✓ Aplicar encuadre</button>
+            <button type="button" id="btnCancelarRecorte" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3: VISTA PREVIA DE CREDENCIAL Y CONFIRMACIÓN -->
+    <section class="card">
+      <div class="step-title">
+        <span class="step-badge">3</span>
+        <span>Vista Previa de la Credencial y Confirmación</span>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <div class="credencial-scaler" id="credencialScaler">
+          <div class="credencial-card" id="credencialCard">
+
+            <!-- Plantilla PNG externa opcional (si se configura PLANTILLA_URL) -->
+            <img id="imgPlantillaBg" class="credencial-bg-img" alt="Plantilla credencial" />
+
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group" style="justify-content: center; margin-top: 16px;">
+        <button type="button" id="btnTomarDeNuevo" class="btn btn-secondary hidden">
+          🔄 Tomar / ajustar de nuevo
+        </button>
+        <button type="button" id="btnConfirmarGuardar" class="btn btn-primary" disabled>
+          💾 Confirmar y guardar fotografía
+        </button>
+      </div>
+
+      <div id="alertaGuardado" class="alerta"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN: Pega aquí la URL de tu Google Apps Script publicado
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvJI3t3sFIbOxwULyZo6GhVFLeMx6K04xbXuWYW9EN845-_VzA9Z2T2oSgaV6-NLf-/exec";
+
+    // Opcional: si subes una imagen PNG limpia de fondo al repositorio (ej. "plantilla.png"),
+    // colócala aquí para usarla en lugar del fondo vectorial integrado.
+    const PLANTILLA_URL = href="plantilla.png";
+
+    // Estado global
+    let plantelesData = [];
+    let trabajadorActual = null;
+    let imagenRecortadaBase64 = null;
+    let streamActivo = null;
+    let usandoCamaraFrontal = true;
+
+    // Estado del editor de recorte
+    const cropState = {
+      img: null,
+      scale: 1,
+      minScale: 0.5,
+      offsetX: 0,
+      offsetY: 0,
+      rotation: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0
+    };
+
+    // Referencias DOM
+    const elSelectPlantel = document.getElementById("selectPlantel");
+    const elInputBuscar = document.getElementById("inputBuscar");
+    const elListaTrabajadores = document.getElementById("listaTrabajadores");
+    const elInfoSeleccionado = document.getElementById("infoSeleccionado");
+    const elEstadoCarga = document.getElementById("estadoCarga");
+
+    const btnAbrirCamara = document.getElementById("btnAbrirCamara");
+    const btnAdjuntar = document.getElementById("btnAdjuntar");
+    const inputFile = document.getElementById("inputFile");
+
+    const panelCamara = document.getElementById("panelCamara");
+    const videoCamara = document.getElementById("videoCamara");
+    const btnCapturarFoto = document.getElementById("btnCapturarFoto");
+    const btnCambiarCamara = document.getElementById("btnCambiarCamara");
+    const btnCerrarCamara = document.getElementById("btnCerrarCamara");
+
+    const panelRecorte = document.getElementById("panelRecorte");
+    const cropperBox = document.getElementById("cropperBox");
+    const cropCanvas = document.getElementById("cropCanvas");
+    const cropCtx = cropCanvas.getContext("2d");
+    const rangeZoom = document.getElementById("rangeZoom");
+    const btnRotar = document.getElementById("btnRotar");
+    const btnAplicarRecorte = document.getElementById("btnAplicarRecorte");
+    const btnCancelarRecorte = document.getElementById("btnCancelarRecorte");
+
+    const credFotoImg = document.getElementById("credFotoImg");
+    const credFotoPlaceholder = document.getElementById("credFotoPlaceholder");
+    const credNombre = document.getElementById("credNombre");
+    const credPlantel = document.getElementById("credPlantel");
+    const credFolio = document.getElementById("credFolio");
+
+    const btnTomarDeNuevo = document.getElementById("btnTomarDeNuevo");
+    const btnConfirmarGuardar = document.getElementById("btnConfirmarGuardar");
+    const alertaGuardado = document.getElementById("alertaGuardado");
+
+    // Inicialización
+    window.addEventListener("DOMContentLoaded", () => {
+      if (PLANTILLA_URL) {
+        const imgBg = document.getElementById("imgPlantillaBg");
+        imgBg.src = PLANTILLA_URL;
+        imgBg.style.display = "block";
+        document.getElementById("svgPlantillaBg").style.display = "none";
+      }
+
+      ajustarEscalaCredencial();
+      window.addEventListener("resize", ajustarEscalaCredencial);
+      dibujarQR("202608001");
+      cargarDatosSheets();
+    });
+
+    // Escala responsiva de la credencial para pantallas móviles
+    function ajustarEscalaCredencial() {
+      const stage = document.getElementById("previewStage");
+      const scaler = document.getElementById("credencialScaler");
+      const anchoDisponible = stage.clientWidth;
+      const anchoBase = 860;
+      const altoBase = 540;
+      const escala = Math.min(1, anchoDisponible / anchoBase);
+
+      scaler.style.transform = `scale(${escala})`;
+      scaler.style.width = `${anchoBase}px`;
+      scaler.style.height = `${altoBase}px`;
+      stage.style.height = `${Math.round(altoBase * escala) + 16}px`;
+    }
+
+    // 1. Cargar los 13 centros de trabajo desde Google Sheets
+    async function cargarDatosSheets() {
+      if (!SCRIPT_URL || SCRIPT_URL.includes("PEGA_AQUI")) {
+        elEstadoCarga.textContent = "Falta configurar SCRIPT_URL";
+        mostrarAlerta(alertaGuardado, "Configura la constante SCRIPT_URL en el archivo index.html con la URL de tu Google Apps Script.", "error");
+        return;
+      }
+
+      try {
+        const resp = await fetch(SCRIPT_URL);
+        const data = await resp.json();
+
+        if (!data.ok) throw new Error(data.error || "Respuesta inválida del servidor.");
+
+        plantelesData = data.planteles || [];
+        poblarSelectPlanteles();
+
+        elSelectPlantel.disabled = false;
+        elInputBuscar.disabled = false;
+        const totalTrabajadores = plantelesData.reduce((acc, p) => acc + p.trabajadores.length, 0);
+        elEstadoCarga.textContent = `${plantelesData.length} centros · ${totalTrabajadores} registros`;
+      } catch (err) {
+        elEstadoCarga.textContent = "Error de conexión";
+        mostrarAlerta(alertaGuardado, "No se pudo conectar con Google Sheets: " + err.message, "error");
+      }
+    }
+
+    function poblarSelectPlanteles() {
+      elSelectPlantel.innerHTML = `<option value="">-- Selecciona tu centro de trabajo --</option>`;
+      plantelesData.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${p.sheetName} (${p.trabajadores.length})`;
+        elSelectPlantel.appendChild(opt);
+      });
+      const optTodos = document.createElement("option");
+      optTodos.value = "TODOS";
+      optTodos.textContent = "Buscar en todos los centros de trabajo";
+      elSelectPlantel.appendChild(optTodos);
+    }
+
+    elSelectPlantel.addEventListener("change", renderizarListaTrabajadores);
+    elInputBuscar.addEventListener("input", renderizarListaTrabajadores);
+
+    function normalizarTexto(txt) {
+      return (txt || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderizarListaTrabajadores() {
+      const seleccion = elSelectPlantel.value;
+      const termino = normalizarTexto(elInputBuscar.value.trim());
+
+      if (seleccion === "" && termino.length < 2) {
+        elListaTrabajadores.classList.add("hidden");
+        return;
+      }
+
+      let candidatos = [];
+      if (seleccion === "TODOS" || seleccion === "") {
+        plantelesData.forEach(p => {
+          p.trabajadores.forEach(t => candidatos.push({ ...t, sheetName: p.sheetName }));
+        });
+      } else {
+        const p = plantelesData[Number(seleccion)];
+        if (p) {
+          candidatos = p.trabajadores.map(t => ({ ...t, sheetName: p.sheetName }));
+        }
+      }
+
+      if (termino) {
+        candidatos = candidatos.filter(t => {
+          const nombreNormal = normalizarTexto(t.nombreCompleto);
+          const apellidosPrimero = normalizarTexto(`${t.apellidoP} ${t.apellidoM} ${t.nombre}`);
+          const folioNorm = normalizarTexto(t.folio);
+          return nombreNormal.includes(termino) || apellidosPrimero.includes(termino) || folioNorm.includes(termino);
+        });
+      }
+
+      elListaTrabajadores.innerHTML = "";
+      if (candidatos.length === 0) {
+        elListaTrabajadores.innerHTML = `<div class="item-trabajador"><span class="item-meta">No se encontraron coincidencias.</span></div>`;
+        elListaTrabajadores.classList.remove("hidden");
+        return;
+      }
+
+      candidatos.slice(0, 60).forEach(t => {
+        const div = document.createElement("div");
+        div.className = "item-trabajador" + (trabajadorActual && trabajadorActual.folio === t.folio && trabajadorActual.sheetName === t.sheetName ? " activo" : "");
+
+        const tieneFoto = Boolean(t.urlFoto);
+        div.innerHTML = `
+          <div>
+            <div class="item-nombre">${t.nombreCompleto}</div>
+            <div class="item-meta">${t.centroTrabajo} · Folio: ${t.folio}</div>
+          </div>
+          <span class="tag-estado ${tieneFoto ? "tag-con-foto" : "tag-sin-foto"}">
+            ${tieneFoto ? "✓ Con foto" : "Sin foto"}
+          </span>
+        `;
+
+        div.addEventListener("click", () => seleccionarTrabajador(t));
+        elListaTrabajadores.appendChild(div);
+      });
+
+      elListaTrabajadores.classList.remove("hidden");
+    }
+
+    function seleccionarTrabajador(trabajador) {
+      trabajadorActual = trabajador;
+      imagenRecortadaBase64 = null;
+      cerrarCamara();
+      panelRecorte.classList.remove("visible");
+      alertaGuardado.classList.remove("visible");
+
+      // Actualizar vista previa de la credencial
+      credNombre.textContent = trabajador.nombreCompleto;
+      credPlantel.textContent = trabajador.centroTrabajo;
+      credFolio.textContent = trabajador.folio;
+      dibujarQR(trabajador.folio);
+
+      if (trabajador.urlFoto) {
+        mostrarFotoEnCredencial(trabajador.urlFoto);
+        mostrarAlerta(
+          elInfoSeleccionado,
+          `Seleccionado: ${trabajador.nombreCompleto} (Folio ${trabajador.folio}). Ya cuenta con fotografía registrada${trabajador.fechaActualizacion ? " el " + trabajador.fechaActualizacion : ""}; puedes reemplazarla si lo deseas.`,
+          "info"
+        );
+      } else {
+        limpiarFotoEnCredencial();
+        mostrarAlerta(
+          elInfoSeleccionado,
+          `Seleccionado: ${trabajador.nombreCompleto} (Folio ${trabajador.folio}). Aún no tiene fotografía registrada.`,
+          "info"
+        );
+      }
+
+      btnAbrirCamara.disabled = false;
+      btnAdjuntar.disabled = false;
+      btnConfirmarGuardar.disabled = true;
+      btnTomarDeNuevo.classList.add("hidden");
+
+      renderizarListaTrabajadores();
+    }
+
+    function mostrarFotoEnCredencial(src) {
+      credFotoImg.src = src;
+      credFotoImg.classList.remove("hidden");
+      credFotoPlaceholder.classList.add("hidden");
+    }
+
+    function limpiarFotoEnCredencial() {
+      credFotoImg.src = "";
+      credFotoImg.classList.add("hidden");
+      credFotoPlaceholder.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 2. MÓDULO DE CÁMARA EN VIVO
+    // =========================================================================
+    btnAbrirCamara.addEventListener("click", iniciarCamara);
+    btnTomarDeNuevo.addEventListener("click", iniciarCamara);
+
+    btnCambiarCamara.addEventListener("click", () => {
+      usandoCamaraFrontal = !usandoCamaraFrontal;
+      iniciarCamara();
+    });
+
+    btnCerrarCamara.addEventListener("click", cerrarCamara);
+
+    async function iniciarCamara() {
+      if (!trabajadorActual) return;
+      panelRecorte.classList.remove("visible");
+      cerrarCamara();
+
+      try {
+        const constraints = {
+          video: {
+            facingMode: usandoCamaraFrontal ? "user" : "environment",
+            width: { ideal: 1280 },
+            height: { ideal: 1600 }
+          },
+          audio: false
+        };
+
+        streamActivo = await navigator.mediaDevices.getUserMedia(constraints);
+        videoCamara.srcObject = streamActivo;
+        videoCamara.classList.toggle("espejo", usandoCamaraFrontal);
+        panelCamara.classList.add("visible");
+      } catch (err) {
+        alert("No se pudo acceder a la cámara. Verifica los permisos del navegador o usa la opción 'Adjuntar imagen'.");
+      }
+    }
+
+    function cerrarCamara() {
+      if (streamActivo) {
+        streamActivo.getTracks().forEach(track => track.stop());
+        streamActivo = null;
+      }
+      videoCamara.srcObject = null;
+      panelCamara.classList.remove("visible");
+    }
+
+    btnCapturarFoto.addEventListener("click", () => {
+      if (!videoCamara.videoWidth) return;
+
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = videoCamara.videoWidth;
+      tempCanvas.height = videoCamara.videoHeight;
+      const tCtx = tempCanvas.getContext("2d");
+
+      if (usandoCamaraFrontal) {
+        tCtx.translate(tempCanvas.width, 0);
+        tCtx.scale(-1, 1);
+      }
+      tCtx.drawImage(videoCamara, 0, 0);
+
+      cerrarCamara();
+
+      const img = new Image();
+      img.onload = () => abrirEditorRecorte(img);
+      img.src = tempCanvas.toDataURL("image/jpeg", 0.95);
+    });
+
+    // =========================================================================
+    // 3. ADJUNTAR IMAGEN Y EDITOR DE RECORTE INTERACTIVO (4:5)
+    // =========================================================================
+    btnAdjuntar.addEventListener("click", () => {
+      cerrarCamara();
+      inputFile.value = "";
+      inputFile.click();
+    });
+
+    inputFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => abrirEditorRecorte(img);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function abrirEditorRecorte(img) {
+      cropState.img = img;
+      cropState.rotation = 0;
+      cropState.offsetX = 0;
+      cropState.offsetY = 0;
+
+      // Ajustar escala inicial para cubrir todo el lienzo 600x750
+      const escalaX = cropCanvas.width / img.width;
+      const escalaY = cropCanvas.height / img.height;
+      const escalaInicial = Math.max(escalaX, escalaY);
+
+      cropState.minScale = escalaInicial * 0.6;
+      cropState.scale = escalaInicial;
+
+      rangeZoom.min = cropState.minScale.toFixed(2);
+      rangeZoom.max = (escalaInicial * 3.2).toFixed(2);
+      rangeZoom.step = "0.01";
+      rangeZoom.value = cropState.scale;
+
+      panelRecorte.classList.add("visible");
+      dibujarLienzoRecorte();
+    }
+
+    function dibujarLienzoRecorte() {
+      if (!cropState.img) return;
+      const w = cropCanvas.width;
+      const h = cropCanvas.height;
+
+      cropCtx.clearRect(0, 0, w, h);
+      cropCtx.fillStyle = "#111";
+      cropCtx.fillRect(0, 0, w, h);
+
+      cropCtx.save();
+      cropCtx.translate(w / 2 + cropState.offsetX, h / 2 + cropState.offsetY);
+      cropCtx.rotate((cropState.rotation * Math.PI) / 180);
+      cropCtx.scale(cropState.scale, cropState.scale);
+      cropCtx.drawImage(cropState.img, -cropState.img.width / 2, -cropState.img.height / 2);
+      cropCtx.restore();
+    }
+
+    rangeZoom.addEventListener("input", () => {
+      cropState.scale = parseFloat(rangeZoom.value);
+      dibujarLienzoRecorte();
+    });
+
+    btnRotar.addEventListener("click", () => {
+      cropState.rotation = (cropState.rotation + 90) % 360;
+      dibujarLienzoRecorte();
+    });
+
+    // Eventos de arrastre (Mouse y Touch)
+    function obtenerPosicionPuntero(e) {
+      const rect = cropperBox.getBoundingClientRect();
+      const factor = cropCanvas.width / rect.width;
+      if (e.touches && e.touches.length > 0) {
+        return {
+          x: (e.touches[0].clientX - rect.left) * factor,
+          y: (e.touches[0].clientY - rect.top) * factor
+        };
+      }
+      return {
+        x: (e.clientX - rect.left) * factor,
+        y: (e.clientY - rect.top) * factor
+      };
+    }
+
+    cropperBox.addEventListener("mousedown", (e) => {
+      cropState.dragging = true;
+      const pos = obtenerPosicionPuntero(e);
+      cropState.startX = pos.x - cropState.offsetX;
+      cropState.startY = pos.y - cropState.offsetY;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!cropState.dragging) return;
+      const pos = obtenerPosicionPuntero(e);
+      cropState.offsetX = pos.x - cropState.startX;
+      cropState.offsetY = pos.y - cropState.startY;
+      dibujarLienzoRecorte();
+    });
+
+    window.addEventListener("mouseup", () => {
+      cropState.dragging = false;
+    });
+
+    cropperBox.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        cropState.dragging = true;
+        const pos = obtenerPosicionPuntero(e);
+        cropState.startX = pos.x - cropState.offsetX;
+        cropState.startY = pos.y - cropState.offsetY;
+      }
+    }, { passive: true });
+
+    cropperBox.addEventListener("touchmove", (e) => {
+      if (!cropState.dragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      const pos = obtenerPosicionPuntero(e);
+      cropState.offsetX = pos.x - cropState.startX;
+      cropState.offsetY = pos.y - cropState.startY;
+      dibujarLienzoRecorte();
+    }, { passive: false });
+
+    cropperBox.addEventListener("touchend", () => {
+      cropState.dragging = false;
+    });
+
+    btnCancelarRecorte.addEventListener("click", () => {
+      panelRecorte.classList.remove("visible");
+    });
+
+    btnAplicarRecorte.addEventListener("click", () => {
+      // Exporta JPEG optimizado de 600x750 px (~120 KB)
+      imagenRecortadaBase64 = cropCanvas.toDataURL("image/jpeg", 0.88);
+      mostrarFotoEnCredencial(imagenRecortadaBase64);
+
+      panelRecorte.classList.remove("visible");
+      btnConfirmarGuardar.disabled = false;
+      btnTomarDeNuevo.classList.remove("hidden");
+      alertaGuardado.classList.remove("visible");
+    });
+
+    // =========================================================================
+    // 4. GUARDAR Y VINCULAR FOTOGRAFÍA EN GOOGLE SHEETS / DRIVE
+    // =========================================================================
+    btnConfirmarGuardar.addEventListener("click", async () => {
+      if (!trabajadorActual || !imagenRecortadaBase64) return;
+
+      if (trabajadorActual.urlFoto) {
+        const confirmar = confirm(
+          `${trabajadorActual.nombreCompleto} ya tiene una fotografía guardada.\n¿Confirmas que deseas reemplazarla por esta nueva imagen?`
+        );
+        if (!confirmar) return;
+      }
+
+      btnConfirmarGuardar.disabled = true;
+      btnConfirmarGuardar.textContent = "⏳ Guardando fotografía...";
+      alertaGuardado.classList.remove("visible");
+
+      try {
+        const payload = {
+          sheetName: trabajadorActual.sheetName,
+          folio: trabajadorActual.folio,
+          imageBase64: imagenRecortadaBase64
+        };
+
+        // Se envía como text/plain para evitar bloqueos CORS preflight en Apps Script
+        const resp = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const resultado = await resp.json();
+        if (!resultado.ok) {
+          throw new Error(resultado.error || "No se pudo completar el guardado.");
+        }
+
+        // Actualizar registro local en memoria
+        trabajadorActual.urlFoto = resultado.urlFoto;
+        trabajadorActual.fechaActualizacion = resultado.fechaActualizacion;
+        imagenRecortadaBase64 = null;
+
+        renderizarListaTrabajadores();
+        mostrarAlerta(
+          alertaGuardado,
+          `¡Fotografía guardada correctamente! Vinculada a ${trabajadorActual.nombreCompleto} (${resultado.fechaActualizacion}).`,
+          "exito"
+        );
+        mostrarAlerta(
+          elInfoSeleccionado,
+          `Seleccionado: ${trabajadorActual.nombreCompleto} (Folio ${trabajadorActual.folio}). Fotografía actualizada el ${resultado.fechaActualizacion}.`,
+          "info"
+        );
+      } catch (err) {
+        btnConfirmarGuardar.disabled = false;
+        mostrarAlerta(alertaGuardado, "Error al guardar: " + err.message, "error");
+      } finally {
+        btnConfirmarGuardar.textContent = "💾 Confirmar y guardar fotografía";
+      }
+    });
+
+    function mostrarAlerta(elemento, mensaje, tipo) {
+      elemento.textContent = mensaje;
+      elemento.className = `alerta visible alerta-${tipo}`;
+    }
+
+    // Generador visual determinístico de matriz QR basado en el Folio
+    function dibujarQR(texto) {
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      const n = 25;
+      const cell = canvas.width / n;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#111111";
+
+      let hash = 2166136261;
+      for (let i = 0; i < texto.length; i++) {
+        hash ^= texto.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const esFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (esFinder(r, c)) continue;
+          hash = (hash * 1664525 + 1013904223) >>> 0;
+          if ((hash & 1) === 1) {
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+
+      const dibujarPatron = (ox, oy) => {
+        ctx.fillStyle = "#111111";
+        ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = "#111111";
+        ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+      };
+
+      dibujarPatron(0, 0);
+      dibujarPatron(n - 7, 0);
+      dibujarPatron(0, n - 7);
+    }
+  </script>
+</body>
+</html>
