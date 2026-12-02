@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registro Fotográfico de Credenciales | SUTCOBACH BCS</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -71,7 +71,7 @@
         <span>Toma o Adjunta tu Fotografía</span>
       </div>
 
-      <p style="font-size: 0.88rem; color: var(--texto-suave); margin-bottom: 10px;">
+      <p class="texto-instruccion">
         Procura estar en un lugar bien iluminado, de frente y con fondo claro.
       </p>
 
@@ -97,7 +97,7 @@
           </div>
         </div>
 
-        <div class="btn-group" style="justify-content: center;">
+        <div class="btn-group btn-group-camara">
           <button type="button" id="btnCapturarFoto" class="btn btn-success">📸 Capturar</button>
           <button type="button" id="btnCambiarCamara" class="btn btn-secondary">🔄 Cambiar cámara</button>
           <button type="button" id="btnCerrarCamara" class="btn btn-secondary">Cancelar</button>
@@ -106,7 +106,7 @@
 
       <!-- Panel Recorte y Encuadre -->
       <div id="panelRecorte" class="captura-panel">
-        <p style="font-size: 0.85rem; text-align: center; color: #d5d9df;">
+        <p class="texto-recorte">
           Arrastra la imagen para centrar tu rostro y ajusta el zoom
         </p>
 
@@ -118,10 +118,10 @@
           <div class="zoom-row">
             <span>Zoom</span>
             <input type="range" id="rangeZoom" min="0.5" max="3" step="0.02" value="1" />
-            <button type="button" id="btnRotar" class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.8rem;">↻ 90°</button>
+            <button type="button" id="btnRotar" class="btn btn-secondary btn-rotar">↻ 90°</button>
           </div>
 
-          <div class="btn-group" style="justify-content: center;">
+          <div class="btn-group btn-group-camara">
             <button type="button" id="btnAplicarRecorte" class="btn btn-success">✓ Aplicar encuadre</button>
             <button type="button" id="btnCancelarRecorte" class="btn btn-secondary">Cancelar</button>
           </div>
@@ -137,56 +137,56 @@
       </div>
 
       <div class="preview-stage" id="previewStage">
-        <div class="credencial-scaler" id="credencialScaler">
-          <div class="credencial-card" id="credencialCard">
+        <div class="credencial-outer" id="credencialOuter">
+          <div class="credencial-scaler" id="credencialScaler">
+            <div class="credencial-card" id="credencialCard">
 
-            <!-- Plantilla PNG oficial -->
-            <img id="imgPlantillaBg" class="credencial-bg-img" alt="Plantilla credencial" />
+              <!-- Plantilla PNG oficial -->
+              <img id="imgPlantillaBg" class="credencial-bg-img" alt="Plantilla credencial" />
 
-            <!-- Respaldo vectorial en caso de que plantilla.png no cargue -->
-            <svg id="svgPlantillaBg" class="credencial-bg-svg" viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg">
-              <rect width="860" height="540" fill="#ffffff"/>
-              <path d="M 0 180 C 160 110, 320 260, 480 120 C 600 15, 750 40, 860 80 L 860 540 L 0 540 Z" fill="#eceeed" opacity="0.75"/>
-              <path d="M 150 540 C 260 320, 450 280, 560 110 C 650 -10, 780 30, 860 90 L 860 540 Z" fill="#e6f0e6" opacity="0.75"/>
-              <path d="M 330 540 C 370 300, 560 95, 760 85 C 810 83, 840 90, 860 100 L 860 540 Z" fill="#f7e3e3" opacity="0.8"/>
+              <!-- Respaldo vectorial en caso de que plantilla.png no cargue -->
+              <svg id="svgPlantillaBg" class="credencial-bg-svg" viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg">
+                <rect width="860" height="540" fill="#ffffff"/>
+                <path d="M 0 180 C 160 110, 320 260, 480 120 C 600 15, 750 40, 860 80 L 860 540 L 0 540 Z" fill="#eceeed" opacity="0.75"/>
+                <path d="M 150 540 C 260 320, 450 280, 560 110 C 650 -10, 780 30, 860 90 L 860 540 Z" fill="#e6f0e6" opacity="0.75"/>
+                <path d="M 330 540 C 370 300, 560 95, 760 85 C 810 83, 840 90, 860 100 L 860 540 Z" fill="#f7e3e3" opacity="0.8"/>
 
-              <text x="515" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#231f20">SINDICATO ÚNICO DE TRABAJADORES DEL</text>
-              <text x="515" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#231f20">COLEGIO DE BACHILLERES DEL ESTADO</text>
-              <text x="515" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#231f20">DE BAJA CALIFORNIA SUR</text>
+                <text x="515" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#231f20">SINDICATO ÚNICO DE TRABAJADORES DEL</text>
+                <text x="515" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#231f20">COLEGIO DE BACHILLERES DEL ESTADO</text>
+                <text x="515" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#231f20">DE BAJA CALIFORNIA SUR</text>
 
-              <line x1="100" y1="115" x2="830" y2="112" stroke="#9e3323" stroke-width="3.5"/>
+                <line x1="100" y1="115" x2="830" y2="112" stroke="#9e3323" stroke-width="3.5"/>
 
-              <text x="208" y="484" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#222">Secretaría General</text>
-              <text x="208" y="507" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" fill="#222">SUTCOBACH BCS</text>
-              <text x="680" y="507" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" fill="#222">XL Comité Ejecutivo Estatal</text>
-              <rect x="0" y="522" width="860" height="18" fill="#9e3323"/>
-            </svg>
+                <text x="208" y="484" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#222">Secretaría General</text>
+                <text x="208" y="507" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" fill="#222">SUTCOBACH BCS</text>
+                <text x="680" y="507" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" fill="#222">XL Comité Ejecutivo Estatal</text>
+                <rect x="0" y="522" width="860" height="18" fill="#9e3323"/>
+              </svg>
 
-            <!-- Contenedor de fotografía -->
-            <div class="cred-foto-marco">
-              <img id="credFotoImg" class="hidden" alt="Fotografía del trabajador" />
-              <div id="credFotoPlaceholder" class="cred-foto-placeholder">
-                <svg width="70" height="50" viewBox="0 0 70 50" fill="#ffffff">
-                  <path d="M22 36h28a10 10 0 0 0 1-19.9A13 13 0 0 0 26 13a11 11 0 0 0-4 23z"/>
-                </svg>
+              <!-- Contenedor de fotografía -->
+              <div class="cred-foto-marco">
+                <img id="credFotoImg" class="hidden" alt="Fotografía del trabajador" />
+                <div id="credFotoPlaceholder" class="cred-foto-placeholder">
+                  <svg width="70" height="50" viewBox="0 0 70 50" fill="#ffffff">
+                    <path d="M22 36h28a10 10 0 0 0 1-19.9A13 13 0 0 0 26 13a11 11 0 0 0-4 23z"/>
+                  </svg>
+                </div>
               </div>
+
+              <!-- Datos dinámicos del trabajador -->
+              <div class="cred-datos">
+                <div class="cred-nombre" id="credNombre">NOMBRE DEL TRABAJADOR</div>
+                <div class="cred-puesto">Trabajador de la educación</div>
+                <div class="cred-linea"><strong>Adscripción:</strong> <span id="credPlantel">Selecciona tu centro</span></div>
+                <div class="cred-linea"><strong>Folio:</strong> <span id="credFolio">Por asignar</span></div>
+              </div>
+
             </div>
-
-            <!-- Datos dinámicos del trabajador -->
-            <div class="cred-datos">
-              <div class="cred-nombre" id="credNombre">NOMBRE DEL TRABAJADOR</div>
-              <div class="cred-puesto">Trabajador de la educación</div>
-              <div class="cred-linea"><strong>Adscripción:</strong> <span id="credPlantel">Selecciona tu centro</span></div>
-              <div class="cred-linea"><strong>Folio:</strong> <span id="credFolio">Por asignar</span></div>
-            </div>
-
-
-
           </div>
         </div>
       </div>
 
-      <div class="btn-group" style="justify-content: center; margin-top: 16px;">
+      <div class="btn-group btn-group-confirmar">
         <button type="button" id="btnTomarDeNuevo" class="btn btn-secondary hidden">
           🔄 Tomar / ajustar de nuevo
         </button>
@@ -272,21 +272,25 @@
 
       ajustarEscalaCredencial();
       window.addEventListener("resize", ajustarEscalaCredencial);
-      dibujarQR("SUTCOBACH-BCS");
+      window.addEventListener("orientationchange", () => {
+        setTimeout(ajustarEscalaCredencial, 150);
+      });
     });
 
     function ajustarEscalaCredencial() {
       const stage = document.getElementById("previewStage");
+      const outer = document.getElementById("credencialOuter");
       const scaler = document.getElementById("credencialScaler");
+      if (!stage || !outer || !scaler) return;
+
       const anchoDisponible = stage.clientWidth;
       const anchoBase = 860;
       const altoBase = 540;
       const escala = Math.min(1, anchoDisponible / anchoBase);
 
+      outer.style.width = `${Math.floor(anchoBase * escala)}px`;
+      outer.style.height = `${Math.floor(altoBase * escala)}px`;
       scaler.style.transform = `scale(${escala})`;
-      scaler.style.width = `${anchoBase}px`;
-      scaler.style.height = `${altoBase}px`;
-      stage.style.height = `${Math.round(altoBase * escala) + 16}px`;
     }
 
     // Validación obligatoria de Centro de Trabajo y Nombre en tiempo real
@@ -582,9 +586,8 @@
           throw new Error(resultado.error || "No se pudo completar el guardado.");
         }
 
-        if (resultado.folio) {
-          if (credFolio) credFolio.textContent = resultado.folio;
-          dibujarQR(resultado.folio);
+        if (resultado.folio && credFolio) {
+          credFolio.textContent = resultado.folio;
         }
 
         imagenRecortadaBase64 = null;
@@ -606,49 +609,6 @@
     function mostrarAlerta(elemento, mensaje, tipo) {
       elemento.textContent = mensaje;
       elemento.className = `alerta visible alerta-${tipo}`;
-    }
-
-    function dibujarQR(texto) {
-      const canvas = document.getElementById("qrCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const n = 25;
-      const cell = canvas.width / n;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#111111";
-
-      let hash = 2166136261;
-      for (let i = 0; i < texto.length; i++) {
-        hash ^= texto.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      const esFinder = (r, c) =>
-        (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
-
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (esFinder(r, c)) continue;
-          hash = (hash * 1664525 + 1013904223) >>> 0;
-          if ((hash & 1) === 1) {
-            ctx.fillRect(c * cell, r * cell, cell, cell);
-          }
-        }
-      }
-
-      const dibujarPatron = (ox, oy) => {
-        ctx.fillStyle = "#111111";
-        ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
-        ctx.fillStyle = "#111111";
-        ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
-      };
-
-      dibujarPatron(0, 0);
-      dibujarPatron(n - 7, 0);
-      dibujarPatron(0, n - 7);
     }
   </script>
 </body>
